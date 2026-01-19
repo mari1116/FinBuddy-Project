@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinBuddy - პერსონალური ფინანსები</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="cookie-banner" class="cookie-banner">
+        <p>🍪 საიტი იყენებს Cookies მომსახურების გასაუმჯობესებლად.</p>
+        <button id="close-cookie">ვეთანხმები</button>
+    </div>
+
+    <section id="login-page">
+        <div class="login-card">
+            <div class="logo-area">
+                <div class="logo-icon">FB</div>
+                <h2>FinBuddy</h2>
+                <p>მართე შენი ბიუჯეტი გონივრულად</p>
+            </div>
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="email">ელ-ფოსტა</label>
+                    <input type="text" id="email" placeholder="example@mail.com">
+                    <span class="error-text" id="email-err"></span>
+                </div>
+                <div class="input-group">
+                    <label for="password">პაროლი</label>
+                    <div class="pass-container">
+                        <input type="password" id="password" placeholder="მინ. 6 სიმბოლო">
+                        <button type="button" id="toggle-pass">👁️</button>
+                    </div>
+                    <span class="error-text" id="pass-err"></span>
+                </div>
+                <button type="submit" class="primary-btn">შესვლა</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard-page" style="display: none;">
+        <header id="main-header">
+            <div class="header-container">
+                <div class="user-meta">
+                    <h2 id="user-greeting">Hi, User!</h2>
+                    <p>დღეს კარგი დღეა დაზოგვისთვის</p>
+                </div>
+                <div class="burger" id="burger-menu">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="side-nav" id="side-nav">
+            <ul>
+                <li><a href="#" class="active">მთავარი</a></li>
+                <li><a href="#">ტრანზაქციები</a></li>
+                <li><a href="#" id="logout-btn">გამოსვლა</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-container">
+            <div class="balance-card">
+                <div class="balance-row">
+                    <div class="balance-item">
+                        <span class="label">მთლიანი ბალანსი</span>
+                        <h3 id="total-balance">$7,783.00</h3>
+                    </div>
+                    <div class="balance-item text-right">
+                        <span class="label">ხარჯები</span>
+                        <h3 class="negative">-$1,187.40</h3>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progress-fill">0%</div>
+                </div>
+                <p class="status-msg">თქვენი ხარჯების 30% ათვისებულია.</p>
+            </div>
+
+            <div class="transaction-section">
+                <h3>ბოლო აქტივობა</h3>
+                <div id="api-data-container" class="list-container">
+                    </div>
+            </div>
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
